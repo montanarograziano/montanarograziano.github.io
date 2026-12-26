@@ -19,11 +19,11 @@ const presentation: Presentation = {
     },
     {
       label: "Scholar",
-      link: "https://scholar.google.com/citations?hl=it&authuser=2&user=lpNu0JwAAAAJ",
+      link: "https://scholar.google.com/citations?user=lpNu0JwAAAAJ",
       packName: "simple-icons:googlescholar",
     },
     {
-      label: "Github",
+      label: "GitHub",
       link: "https://github.com/montanarograziano",
       packName: "mdi:github",
     },
