@@ -1,12 +1,14 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import presentation from "@/data/presentation";
+import { Image } from "astro:assets";
+import portrait from "@/assets/portrait.jpg";
 ---
 
 <Layout title="Graziano Montanaro — Data Engineer">
   <main>
     <section class="profile" aria-labelledby="profile-name">
-      <img src="/pic-speech.png" alt="Graziano Montanaro speaking" width="800" height="800" />
+      <Image src={portrait} alt="Graziano Montanaro speaking" width={132} height={132} densities={[2, 3]} priority />
       <div>
         <div class="profile-heading">
           <h1 id="profile-name">Graziano Montanaro</h1>
@@ -25,15 +27,6 @@ import presentation from "@/data/presentation";
       <h2 id="experience-title">Experience</h2>
       <div class="entries">
         <article class="entry">
-          <div class="entry-meta"><span>Jul 2026 — Aug 2026</span><span>Remote</span></div>
-          <div>
-            <h3>AI Tutor - Software Engineer Specialist <span>at SpaceXAI <em>(Freelance)</em></span></h3>
-            <ul>
-              <li>Evaluated and critiqued Grok's software-engineering outputs against rubrics, writing reference solutions in Python.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="entry">
           <div class="entry-meta"><span>Sep 2024 — Present</span><span>Milan (Remote)</span></div>
           <div>
             <h3>Data Engineer <span>at <a href="https://www.intella.tech/" target="_blank" rel="noreferrer">Intella</a></span></h3>
@@ -42,6 +35,15 @@ import presentation from "@/data/presentation";
               <li>Re-architected the storage layer: migrated TB-scale datasets to Delta Lake and rebuilt Prefect orchestration on Kubernetes, cutting query latency up to 90% and memory use via predicate and projection pushdown in Polars.</li>
               <li>Delivered the API and Prefect synchronization layer for LTTB-based telemetry downsampling on TimescaleDB, enabling interactive charting over multi-year ranges.</li>
               <li>Built a fault-tolerant microservice orchestrating hundreds of concurrent jobs within SLA, with retries and fault isolation.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-meta"><span>Jul 2026 — Aug 2026</span><span>Remote</span></div>
+          <div>
+            <h3>AI Tutor - Software Engineer Specialist <span>at SpaceXAI <em>(Freelance)</em></span></h3>
+            <ul>
+              <li>Evaluated and critiqued Grok's software-engineering outputs against rubrics, writing reference solutions in Python.</li>
             </ul>
           </div>
         </article>
@@ -57,6 +59,62 @@ import presentation from "@/data/presentation";
           </div>
         </article>
       </div>
+    </section>
+
+    <section class="resume-section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="compact-list">
+        <article>
+          <h3><a href="https://github.com/montanarograziano/italy-dashboard" target="_blank" rel="noreferrer">Italy Dashboard ↗</a></h3>
+          <p>A reproducible public-data platform unifying official Italian statistics from ISTAT, INPS, MUR, and weather providers, with CI-enforced provenance checks. <a href="https://montanarograziano.github.io/italy-dashboard/" target="_blank" rel="noreferrer">Live demo</a>.</p>
+          <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>dbt</li><li>DuckDB</li><li>Parquet</li></ul>
+        </article>
+        <article>
+          <h3><a href="https://github.com/montanarograziano/poor-man-lakehouse" target="_blank" rel="noreferrer">Open-source Lakehouse ↗</a></h3>
+          <p>A composable open-source lakehouse spanning local and AWS deployments, unifying four catalog backends, Iceberg and Delta Lake, and Spark, Polars, DuckDB, and Ibis access through a tested Python connector. <a href="https://montanarograziano.github.io/poor-man-lakehouse/" target="_blank" rel="noreferrer">Docs</a>.</p>
+          <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>DuckDB</li><li>Delta Lake</li><li>Iceberg</li></ul>
+        </article>
+        <article>
+          <h3><a href="https://github.com/montanarograziano/spark_plan_viz" target="_blank" rel="noreferrer">Spark Query Plan Visualizer ↗</a></h3>
+          <p>An interactive D3.js visualizer for Spark DataFrame execution plans, built to surface optimization opportunities and performance bottlenecks. <a href="https://montanarograziano.github.io/spark_plan_viz/" target="_blank" rel="noreferrer">Docs</a> and <a href="https://pypi.org/project/spark-plan-viz/" target="_blank" rel="noreferrer">PyPI</a>.</p>
+          <ul class="project-tags" aria-label="Technologies"><li>PySpark</li><li>D3.js</li><li>JavaScript</li></ul>
+        </article>
+        <article>
+          <h3><a href="https://github.com/montanarograziano/Multimodal-approach-for-AD" target="_blank" rel="noreferrer">Multimodal Alzheimer’s Detection ↗</a></h3>
+          <p>Research code for detecting Alzheimer’s disease from 3D MRI and amyloid PET scans, with explainability through SHAP and Grad-CAM.</p>
+          <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>3D CNN</li><li>SHAP</li><li>Grad-CAM</li></ul>
+        </article>
+        <article>
+          <h3><a href="https://github.com/montanarograziano/finance-tracker" target="_blank" rel="noreferrer">Finance Tracker ↗</a></h3>
+          <p>A deploy-it-yourself personal finance app for expenses, income, recurring transactions, imports, simulations, and net worth. <a href="https://montanarograziano.github.io/finance-tracker/" target="_blank" rel="noreferrer">Live app</a> (sign-in required).</p>
+          <ul class="project-tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Supabase</li></ul>
+        </article>
+        <article>
+          <h3><a href="https://github.com/montanarograziano/pagomutuo" target="_blank" rel="noreferrer">PagoMutuo ↗</a></h3>
+          <p>A privacy-first Italian mortgage calculator with amortization, affordability, early repayment, and rent-versus-buy analysis. <a href="https://montanarograziano.github.io/pagomutuo/" target="_blank" rel="noreferrer">Live demo</a>.</p>
+          <ul class="project-tags" aria-label="Technologies"><li>JavaScript</li><li>PWA</li><li>Finance</li></ul>
+        </article>
+        <article>
+          <h3><a href="https://github.com/montanarograziano/tombola-calculator" target="_blank" rel="noreferrer">Tombola Prize Calculator ↗</a></h3>
+          <p>A small utility for distributing a traditional Italian Tombola prize pool while preserving minimum prizes and practical rounding. <a href="https://montanarograziano.github.io/tombola-calculator/" target="_blank" rel="noreferrer">Live demo</a>.</p>
+          <ul class="project-tags" aria-label="Technologies"><li>Astro</li><li>TypeScript</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="resume-section" id="talks" aria-labelledby="talks-title">
+      <h2 id="talks-title">Talks</h2>
+      <ol class="publications">
+        <li><span>2026</span><div><p><strong>DuckLake: The Lakehouse That Finally Embraces the Database</strong></p><p class="publication-note">Watch the recording from <a href="https://www.youtube.com/watch?v=HcuoRfjS8GA" target="_blank" rel="noreferrer">PyData Amsterdam</a> or <a href="https://www.youtube.com/watch?v=SJ9VqyQMTw8" target="_blank" rel="noreferrer">PyCon Italia</a>.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="resume-section" id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <ol class="publications">
+        <li><span>2024</span><div><p><a href="https://www.nature.com/articles/s41598-024-56001-9" target="_blank" rel="noreferrer">Automated detection of Alzheimer’s disease: a multi-modal approach with 3D MRI and amyloid PET.</a> <em>Scientific Reports 14</em>, 5210.</p><p class="publication-note">G. Castellano, A. Esposito, E. Lella, <strong>G. Montanaro</strong>, G. Vessio. Cited over 140 times (Crossref, December 2026).</p></div></li>
+        <li><span>2021</span><div><p><a href="https://ieeexplore.ieee.org/document/9660102" target="_blank" rel="noreferrer">Detection of Dementia through 3D convolutional neural networks based on amyloid PET.</a> <em>2021 IEEE SSCI.</em></p><p class="publication-note">G. Castellano, A. Esposito, M. Mirizio, <strong>G. Montanaro</strong>, G. Vessio.</p></div></li>
+      </ol>
     </section>
 
     <section class="resume-section" id="education" aria-labelledby="education-title">
@@ -92,55 +150,5 @@ import presentation from "@/data/presentation";
         <div><dt>Languages</dt><dd>Italian (native), English (fluent)</dd></div>
       </dl>
     </section>
-
-    <section class="resume-section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <div class="compact-list">
-        <article>
-          <h3><a href="https://github.com/montanarograziano/italy-dashboard" target="_blank" rel="noreferrer">Italy Dashboard ↗</a></h3>
-          <p>A reproducible public-data platform unifying official Italian statistics from ISTAT, INPS, MUR, and weather providers, with CI-enforced provenance checks. <a href="https://montanarograziano.github.io/italy-dashboard/" target="_blank" rel="noreferrer">Live demo</a>.</p>
-          <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>dbt</li><li>DuckDB</li><li>Parquet</li></ul>
-        </article>
-        <article>
-          <h3><a href="https://github.com/montanarograziano/poor-man-lakehouse" target="_blank" rel="noreferrer">Open-source Lakehouse ↗</a></h3>
-          <p>A composable open-source lakehouse spanning local and AWS deployments, unifying four catalog backends, Iceberg and Delta Lake, and Spark, Polars, DuckDB, and Ibis access through a tested Python connector.</p>
-          <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>DuckDB</li><li>Delta Lake</li><li>Iceberg</li></ul>
-        </article>
-        <article>
-          <h3><a href="https://github.com/montanarograziano/spark_plan_viz" target="_blank" rel="noreferrer">Spark Query Plan Visualizer ↗</a></h3>
-          <p>An interactive D3.js visualizer for Spark DataFrame execution plans, built to surface optimization opportunities and performance bottlenecks.</p>
-          <ul class="project-tags" aria-label="Technologies"><li>PySpark</li><li>D3.js</li><li>JavaScript</li></ul>
-        </article>
-        <article>
-          <h3><a href="https://github.com/montanarograziano/Multimodal-approach-for-AD" target="_blank" rel="noreferrer">Multimodal Alzheimer’s Detection ↗</a></h3>
-          <p>Research code for detecting Alzheimer’s disease from 3D MRI and amyloid PET scans, with explainability through SHAP and Grad-CAM.</p>
-          <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>3D CNN</li><li>SHAP</li><li>Grad-CAM</li></ul>
-        </article>
-        <article>
-          <h3><a href="https://github.com/montanarograziano/finance-tracker" target="_blank" rel="noreferrer">Finance Tracker ↗</a></h3>
-          <p>A deploy-it-yourself personal finance app for expenses, income, recurring transactions, imports, simulations, and net worth. <a href="https://montanarograziano.github.io/finance-tracker/" target="_blank" rel="noreferrer">Live demo</a>.</p>
-          <ul class="project-tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Supabase</li></ul>
-        </article>
-        <article>
-          <h3><a href="https://github.com/montanarograziano/pagomutuo" target="_blank" rel="noreferrer">PagoMutuo ↗</a></h3>
-          <p>A privacy-first Italian mortgage calculator with amortization, affordability, early repayment, and rent-versus-buy analysis. <a href="https://montanarograziano.github.io/pagomutuo/" target="_blank" rel="noreferrer">Live demo</a>.</p>
-          <ul class="project-tags" aria-label="Technologies"><li>JavaScript</li><li>PWA</li><li>Finance</li></ul>
-        </article>
-        <article>
-          <h3><a href="https://montanarograziano.github.io/tombola-calculator/" target="_blank" rel="noreferrer">Tombola Prize Calculator ↗</a></h3>
-          <p>A small utility for distributing a traditional Italian Tombola prize pool while preserving minimum prizes and practical rounding.</p>
-          <ul class="project-tags" aria-label="Technologies"><li>Astro</li><li>TypeScript</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="resume-section" id="publications" aria-labelledby="publications-title">
-      <h2 id="publications-title">Publications</h2>
-      <ol class="publications">
-        <li><span>2024</span><p><a href="https://www.nature.com/articles/s41598-024-56001-9" target="_blank" rel="noreferrer">Automated detection of Alzheimer’s disease: a multi-modal approach with 3D MRI and amyloid PET.</a> <em>Scientific Reports 14</em>, 5210.</p></li>
-        <li><span>2021</span><p><a href="https://ieeexplore.ieee.org/document/9660102" target="_blank" rel="noreferrer">Detection of Dementia through 3D convolutional neural networks based on amyloid PET.</a> <em>2021 IEEE SSCI.</em></p></li>
-      </ol>
-    </section>
-
   </main>
 </Layout>

@@ -1,12 +1,12 @@
 :root {
   color-scheme: light dark;
   --text: #29313b;
-  --muted: #66717d;
+  --muted: #5c6773;
   --background: #eef1f4;
   --surface: #ffffff;
   --surface-muted: #e5e9ee;
   --border: #d6dce2;
-  --accent: #0878ed;
+  --accent: #0867cc;
   --accent-soft: #e5f1ff;
   --shadow: 0 10px 30px rgb(35 55 75 / 8%);
 }
@@ -28,12 +28,12 @@
 html[data-theme="light"] {
   color-scheme: light;
   --text: #29313b;
-  --muted: #66717d;
+  --muted: #5c6773;
   --background: #eef1f4;
   --surface: #ffffff;
   --surface-muted: #e5e9ee;
   --border: #d6dce2;
-  --accent: #0878ed;
+  --accent: #0867cc;
   --accent-soft: #e5f1ff;
   --shadow: 0 10px 30px rgb(35 55 75 / 8%);
 }
@@ -57,16 +57,15 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font: 400 16px/1.6 "Source Serif 4", Georgia, serif;
+  font: 400 16px/1.6 var(--font-serif);
   text-rendering: optimizeLegibility;
 }
 a { color: var(--accent); text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }
-button, input { font: inherit; }
+button { font: inherit; }
 h1, h2, h3, .site-header, .role, .entry-meta, .skills dt, .project-tags, .site-footer, .profile-links {
-  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 .site-shell { width: min(980px, calc(100% - 40px)); margin: 0 auto; }
 .site-header {
@@ -85,22 +84,8 @@ h1, h2, h3, .site-header, .role, .entry-meta, .skills dt, .project-tags, .site-f
 .site-header nav { display: flex; align-items: center; gap: 17px; font-size: .88rem; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover { color: var(--text); }
-.site-header nav .nav-cv { padding: 4px 11px; color: var(--accent); border: 1px solid var(--accent); border-radius: 7px; }
+.header-cv { padding: 4px 11px; color: var(--accent); border: 1px solid var(--accent); border-radius: 7px; font-size: .88rem; text-decoration: none; }
 .header-tools { display: flex; align-items: center; gap: 8px; }
-.site-search input {
-  width: 136px;
-  padding: 7px 12px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  outline: none;
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 2px 10px rgb(35 55 75 / 5%);
-  font-family: "Source Sans 3", system-ui, sans-serif;
-  font-size: .82rem;
-  transition: width .18s ease, border-color .18s ease;
-}
-.site-search input:focus { width: 180px; border-color: var(--accent); }
 .theme-button {
   width: 34px;
   height: 34px;
@@ -112,21 +97,6 @@ h1, h2, h3, .site-header, .role, .entry-meta, .skills dt, .project-tags, .site-f
   cursor: pointer;
 }
 .theme-button:hover { color: var(--accent); border-color: var(--accent); }
-.search-results {
-  position: absolute;
-  z-index: 30;
-  top: 58px;
-  right: 42px;
-  width: 275px;
-  padding: 6px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  font-size: .86rem;
-}
-.search-results a, .search-results span { display: block; padding: 8px 10px; color: var(--text); text-decoration: none; }
-.search-results a:hover { background: var(--accent-soft); color: var(--accent); border-radius: 6px; }
 
 .profile {
   display: grid;
@@ -185,7 +155,7 @@ h1 { margin-bottom: 1px; font-size: clamp(2rem, 4vw, 2.65rem); font-weight: 600;
 .entry p { margin-bottom: 0; }
 .entry ul { padding: 0; margin: 9px 0 0; list-style: none; }
 .entry li { position: relative; padding-left: 18px; }
-.entry li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); font-family: "Source Sans 3", sans-serif; }
+.entry li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); font-family: var(--font-sans); }
 .entry li + li { margin-top: 6px; }
 .institution { margin-bottom: 5px !important; color: var(--muted); font-style: italic; }
 .skills {
@@ -204,7 +174,6 @@ h1 { margin-bottom: 1px; font-size: clamp(2rem, 4vw, 2.65rem); font-weight: 600;
 .compact-list article {
   display: flex;
   flex-direction: column;
-  min-height: 250px;
   padding: 20px;
   border: 1px solid var(--border);
   border-top: 3px solid var(--accent);
@@ -231,8 +200,9 @@ h1 { margin-bottom: 1px; font-size: clamp(2rem, 4vw, 2.65rem); font-weight: 600;
 }
 .publications li { display: grid; grid-template-columns: 46px 1fr; gap: 14px; padding: 14px 0; }
 .publications li + li { border-top: 1px solid var(--border); }
-.publications li > span { color: var(--muted); font-family: "Source Sans 3", sans-serif; font-size: .8rem; }
+.publications li > span { color: var(--muted); font-family: var(--font-sans); font-size: .8rem; }
 .publications p { margin: 0; }
+.publications .publication-note { margin-top: 3px; color: var(--muted); font-size: .9rem; }
 .publications a { color: var(--text); font-weight: 600; text-decoration-color: var(--accent); }
 .site-footer { padding: 20px 0 34px; border-top: 1px solid var(--border); color: var(--muted); font-size: .75rem; }
 
@@ -244,21 +214,15 @@ h1 { margin-bottom: 1px; font-size: clamp(2rem, 4vw, 2.65rem); font-weight: 600;
   .site-header { flex-wrap: wrap; gap: 10px 14px; padding: 12px 0; }
   .site-name { flex: 1; margin-right: 0; }
   .site-header nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: .8rem; }
-  .site-search input { width: 110px; }
-  .site-search input:focus { width: 135px; }
-  .search-results { top: 51px; right: 38px; width: min(275px, calc(100vw - 28px)); }
   .profile { grid-template-columns: 105px 1fr; gap: 22px; padding: 24px; }
   .profile img { width: 105px; }
   .resume-section { grid-template-columns: 1fr; gap: 16px; padding: 30px 0; }
   .entry { grid-template-columns: 130px 1fr; }
   .compact-list { grid-template-columns: 1fr; }
-  .compact-list article { min-height: 0; }
 }
 
 @media (max-width: 520px) {
   .site-shell { width: min(100% - 28px, 980px); }
-  .site-search input { width: 90px; }
-  .site-search input:focus { width: 105px; }
   .profile { grid-template-columns: 82px 1fr; gap: 18px; margin: 30px 0; padding: 20px; }
   .profile img { width: 82px; }
   h1 { font-size: 1.65rem; }
@@ -274,4 +238,8 @@ h1 { margin-bottom: 1px; font-size: clamp(2rem, 4vw, 2.65rem); font-weight: 600;
 
 @media (max-width: 400px) {
   .profile { grid-template-columns: 82px 1fr; }
+}
+
+@media (max-width: 350px) {
+  .site-header nav { gap: 4px; font-size: .74rem; }
 }
